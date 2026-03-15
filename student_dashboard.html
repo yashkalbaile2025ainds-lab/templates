@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            margin: 15px 0;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active-section {
+            display: block;
+        }
+    </style>
+</head>
+
+<body bgcolor="#FFA500">
+    <marquee behavior="scroll" direction="right">
+        <div style="
+background-color:red;
+color:white;
+font-size:28px;
+font-weight:bold;
+padding:15px;
+width:1000px;
+text-align:center;
+border-radius:10px;
+">
+            Welcome to MMCOE Marathwada Mitra Mandal's College Of Engineering
+        </div>
+    </marquee>
+    <div style="text-align:center;">
+        <img src="data:image/webp;base64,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"
+            class="center">
+    </div>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <h4>Smart Attendance</h4>
+                <a onclick="showSection('dashboard')">Dashboard</a>
+                <a onclick="showSection('mark')">Mark Attendance</a>
+                <a onclick="showSection('history')">Attendance History</a>
+            </div>
+            <!-- Content -->
+            <div class="col-md-10 p-4">
+                <!-- Dashboard -->
+                <div id="dashboard" class="section active-section">
+                    <h2>Dashboard</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card p-3 shadow">
+                                <h5>Total Classes</h5>
+                                <h2>40</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card p-3 shadow">
+                                <h5>Present</h5>
+                                <h2>32</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card p-3 shadow">
+                                <h5>Attendance %</h5>
+                                <h2>80%</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mark Attendance -->
+                <div id="mark" class="section">
+
+                    <h2>Mark Attendance</h2>
+
+                    <label>Select Subject</label>
+
+                    <select id="subject" class="form-control mb-3">
+                        <option value="APPLIED CHEMISTRY">APPLIED CHEMISTRY</option>
+                        <option value="BXT">BXT</option>
+                        <option value="MATHS-2">MATHS-2</option>
+                        <option value="GEOMATICS">GEOMATICS</option>
+                        <option value="FAI">FAI</option>
+                    </select>
+
+                    {% if attendance_open %}
+
+                    <button class="btn btn-primary" onclick="markAttendance()">
+                        Mark Attendance
+                    </button>
+
+                    {% else %}
+
+                    <h4 style="color:red;">Attendance is Closed</h4>
+
+                    {% endif %}
+
+                    <p id="status" style="font-weight:bold; font-size:18px;"></p>
+
+                </div>
+                <!-- History -->
+                <div id="history" class="section">
+                    <h2>Attendance History</h2>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>10 March</td>
+                            <td class="text-success">Present</td>
+                        </tr>
+                        <tr>
+                            <td>11 March</td>
+                            <td class="text-danger">Absent</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function markAttendance() {
+
+            document.getElementById("status").innerHTML = "Getting location...";
+
+            navigator.geolocation.getCurrentPosition(function (position) {
+
+                let lat = position.coords.latitude;
+                let lon = position.coords.longitude;
+
+                let subject = document.getElementById("subject").value;
+
+                fetch("/mark_attendance", {
+
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        latitude: lat,
+                        longitude: lon,
+                        subject: subject
+                    })
+
+                })
+
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById("status").innerHTML = data.message;
+                    });
+
+            });
+
+        }
+
+
+        function showSection(section) {
+
+            let sections = document.querySelectorAll(".section");
+
+            sections.forEach(sec => {
+                sec.classList.remove("active-section");
+            });
+
+            document.getElementById(section).classList.add("active-section");
+
+        }
+
+    </script>
+</body>
+
+</html>
